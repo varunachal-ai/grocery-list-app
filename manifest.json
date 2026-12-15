@@ -1,0 +1,19 @@
+{
+  "name": "घर की ग्रॉसरी व सब्जी लिस्ट",
+  "short_name": "राशन व सब्जी",
+  "description": "घर के राशन और सब्ज़ी की लिस्ट, रिमाइंडर, WhatsApp शेयर और PDF एक्सपोर्ट ऐप",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#15803d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

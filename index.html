@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#15803d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="राशन व सब्जी">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<title>घर की ग्रॉसरी व सब्जी लिस्ट</title>
+<style>
+  :root {
+    --primary: #15803d;
+    --primary-dark: #166534;
+    --primary-light: #dcfce7;
+    --veg: #15803d;
+    --veg-light: #dcfce7;
+    --grocery: #0369a1;
+    --grocery-light: #e0f2fe;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --danger: #dc2626;
+    --accent: #0284c7;
+    --input-bg: #ffffff;
+    --th-bg: #f9fafb;
+    --icon-btn-bg: #f3f4f6;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --dropdown-hover: #f0fdf4;
+    --reminder-bg: #fffbeb;
+    --reminder-border: #fde68a;
+  }
+
+  body.dark-theme {
+    --primary: #16a34a;
+    --primary-dark: #22c55e;
+    --primary-light: #14532d;
+    --veg: #22c55e;
+    --veg-light: #052e16;
+    --grocery: #38bdf8;
+    --grocery-light: #0c4a6e;
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --danger: #f87171;
+    --accent: #38bdf8;
+    --input-bg: #0f172a;
+    --th-bg: #0f172a;
+    --icon-btn-bg: #334155;
+    --danger-bg: #450a0a;
+    --danger-border: #7f1d1d;
+    --dropdown-hover: #064e3b;
+    --reminder-bg: #292524;
+    --reminder-border: #78350f;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 94px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  header {
+    background: #15803d;
+    color: white;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  body.dark-theme header {
+    background: #064e3b;
+    border-bottom: 1px solid #065f46;
+  }
+
+  header h1 {
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+
+  header .subtitle {
+    font-size: 0.75rem;
+    opacity: 0.9;
+  }
+
+  .theme-btn {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+
+  .section-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .tab-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  .tab-btn.active-grocery {
+    background: var(--grocery-light);
+    color: var(--grocery);
+    border-color: var(--grocery);
+  }
+
+  .tab-btn.active-veg {
+    background: var(--veg-light);
+    color: var(--veg);
+    border-color: var(--veg);
+  }
+
+  .tab-btn.active-all {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: var(--primary);
+  }
+
+  .tab-count {
+    font-size: 0.74rem;
+    opacity: 0.85;
+  }
+
+  .reminder-card {
+    background: var(--reminder-bg);
+    border: 1px solid var(--reminder-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .reminder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .reminder-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #b45309;
+  }
+
+  body.dark-theme .reminder-title {
+    color: #fbbf24;
+  }
+
+  .reminder-status-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.18);
+    color: #92400e;
+  }
+
+  body.dark-theme .reminder-status-badge {
+    color: #fde68a;
+  }
+
+  .reminder-controls {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  @media (max-width: 560px) {
+    .reminder-controls {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .reminder-note-row {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn-reminder {
+    background: #d97706;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-reminder-clear {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .reminder-alert-banner {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #78350f;
+    font-size: 0.84rem;
+    font-weight: 700;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .reminder-alert-banner.due {
+    display: flex;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    border: 1px solid var(--border);
+  }
+
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .grid-qty {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 6px;
+  }
+
+  .form-group {
+    margin-bottom: 9px;
+    position: relative;
+  }
+
+  label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    background: var(--input-bg);
+    color: var(--text);
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+  }
+
+  .combo-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .combo-wrapper input {
+    padding-right: 64px;
+  }
+
+  .combo-controls {
+    position: absolute;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .combo-icon-btn {
+    background: var(--icon-btn-bg);
+    color: var(--muted);
+    border: none;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .dropdown-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 200;
+  }
+
+  .dropdown-panel.open {
+    display: block;
+  }
+
+  .dropdown-add-option {
+    padding: 10px 12px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .dropdown-item {
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dropdown-item:last-child {
+    border-bottom: none;
+  }
+
+  .dropdown-item:hover {
+    background: var(--dropdown-hover);
+  }
+
+  .dropdown-item-meta {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .dropdown-del-btn {
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    font-size: 0.82rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0.75;
+  }
+
+  .dropdown-del-btn:hover {
+    opacity: 1;
+    background: var(--danger-bg);
+  }
+
+  .inline-save-bar {
+    display: none;
+    margin-top: 6px;
+    padding: 7px 10px;
+    background: var(--primary-light);
+    border: 1px dashed var(--primary);
+    border-radius: 8px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--primary-dark);
+  }
+
+  .inline-save-bar.visible {
+    display: flex;
+  }
+
+  .btn-mini-save {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .toast-msg {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111827;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    z-index: 300;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    display: none;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-primary {
+    background: #15803d;
+    color: white;
+  }
+
+  .btn-primary:active {
+    background: #166534;
+  }
+
+  .btn-template {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid var(--primary);
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    width: auto;
+  }
+
+  .btn-outline {
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    width: auto;
+  }
+
+  .btn-danger-outline {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    width: auto;
+  }
+
+  .quick-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+
+  .chip {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid rgba(22, 163, 74, 0.35);
+    padding: 5px 10px;
+    border-radius: 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .summary-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--th-bg);
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .badge {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .cat-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .cat-pill.veg {
+    background: var(--veg-light);
+    color: var(--veg);
+  }
+
+  .cat-pill.grocery {
+    background: var(--grocery-light);
+    color: var(--grocery);
+  }
+
+  .total-amount {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+
+  th {
+    background: var(--th-bg);
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.76rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tr.checked-row td {
+    text-decoration: line-through;
+    opacity: 0.55;
+  }
+
+  .item-name {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .num-col {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .action-btns {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+
+  .icon-btn {
+    border: none;
+    background: var(--icon-btn-bg);
+    color: var(--text);
+    padding: 5px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.82rem;
+  }
+
+  .icon-btn.del {
+    color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 26px 12px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 9px 10px;
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 0.9fr;
+    gap: 7px;
+    max-width: 780px;
+    margin: 0 auto;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.12);
+    z-index: 99;
+  }
+
+  .bottom-bar .btn {
+    padding: 10px 8px;
+    font-size: 0.84rem;
+    border-radius: 9px;
+  }
+
+  .btn-pdf {
+    background: #0284c7;
+    color: white;
+  }
+
+  .btn-whatsapp {
+    background: #16a34a;
+    color: white;
+  }
+
+  .btn-copy {
+    background: var(--icon-btn-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .print-header, .print-footer {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    body, body.dark-theme {
+      background: #fff !important;
+      color: #000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      font-size: 10pt;
+    }
+
+    header, .no-print, .bottom-bar, .action-btns, .chk-col, .summary-bar, .toast-msg, .section-tabs, .reminder-card {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .card {
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: #fff !important;
+    }
+
+    .print-header {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #000;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+    }
+
+    .print-header h2 {
+      font-size: 14pt;
+      color: #000;
+    }
+
+    .print-header p {
+      font-size: 9pt;
+      color: #222;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #333 !important;
+      padding: 4px 6px !important;
+      color: #000 !important;
+      font-size: 9.5pt !important;
+      background: #fff !important;
+    }
+
+    th {
+      background: #e5e7eb !important;
+      font-weight: 700 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    tr.checked-row td {
+      text-decoration: none !important;
+      opacity: 1 !important;
+    }
+
+    .print-footer {
+      display: flex !important;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top: 1.5px solid #000;
+      font-weight: 700;
+      font-size: 10pt;
+      color: #000;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+<header>
+  <div>
+    <h1>🛒 घर की ग्रॉसरी व सब्जी लिस्ट</h1>
+    <div class="subtitle" id="headerDate"></div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 डार्क</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="section-tabs no-print">
+    <button type="button" class="tab-btn active-all" id="tab-all" onclick="switchSection('all')">
+      <span>📋 सभी सामान</span>
+      <span class="tab-count" id="count-all">0</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-grocery" onclick="switchSection('grocery')">
+      <span>🛍️ ग्रॉसरी / राशन</span>
+      <span class="tab-count" id="count-grocery">0</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-veg" onclick="switchSection('veg')">
+      <span>🥦 सब्ज़ी सेक्शन</span>
+      <span class="tab-count" id="count-veg">0</span>
+    </button>
+  </div>
+
+  <div class="reminder-card no-print">
+    <div class="reminder-header">
+      <span class="reminder-title">⏰ ख़रीदारी रिमाइंडर (Shopping Reminder)</span>
+      <span class="reminder-status-badge" id="reminderStatus">कोई रिमाइंडर सेट नहीं</span>
+    </div>
+
+    <div class="reminder-controls">
+      <input type="datetime-local" id="reminderTime">
+      <select id="reminderSectionTarget">
+        <option value="all">सभी सामान (ग्रॉसरी + सब्ज़ी)</option>
+        <option value="grocery">केवल ग्रॉसरी / राशन</option>
+        <option value="veg">केवल सब्ज़ी सेक्शन</option>
+      </select>
+      <button type="button" class="btn-reminder" onclick="setReminder()">🔔 सेट करें</button>
+    </div>
+
+    <div class="reminder-note-row">
+      <input type="text" id="reminderNote" placeholder="रिमाइंडर नोट (जैसे: शाम को मंडी से सब्ज़ी और राशन लेना है)...">
+      <button type="button" class="btn-reminder-clear" onclick="clearReminder()">हटाएं</button>
+    </div>
+
+    <div class="reminder-alert-banner" id="reminderAlertBanner">
+      <span id="reminderAlertText">⏰ रिमाइंडर का समय हो गया है!</span>
+      <button type="button" class="btn-mini-save" onclick="dismissReminderAlert()">ठीक है</button>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <div class="card-title">
+      <span id="formTitle">➕ नया सामान जोड़ें</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn-template" onclick="loadGroceryTemplate()">🛍️ राशन टेम्पलेट</button>
+        <button type="button" class="btn-template" onclick="loadVegTemplate()">🥦 सब्ज़ी टेम्पलेट</button>
+        <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">रद्द करें</button>
+      </div>
+    </div>
+
+    <div class="quick-chips" id="quickChipsContainer"></div>
+
+    <form id="itemForm" onsubmit="saveItem(event)">
+      <input type="hidden" id="editIndex" value="-1">
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="itemCategory">सेक्शन चुनें (Section) *</label>
+          <select id="itemCategory" onchange="onCategoryChange()">
+            <option value="grocery">🛍️ ग्रॉसरी / राशन</option>
+            <option value="veg">🥦 सब्ज़ी सेक्शन</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="itemComboContainer">
+          <label for="itemName">सामान चुनें या नया लिखें *</label>
+          <div class="combo-wrapper">
+            <input type="text" id="itemName" autocomplete="off"
+              placeholder="ड्रॉपडाउन से चुनें या लिखें..."
+              onfocus="openItemDropdown()"
+              oninput="handleItemInput()"
+              required>
+            <div class="combo-controls">
+              <button type="button" class="combo-icon-btn" id="clearInputBtn" style="display:none;" title="साफ़ करें" onclick="clearItemInput()">✕</button>
+              <button type="button" class="combo-icon-btn" title="लिस्ट खोलें" onclick="toggleItemDropdown()">▼</button>
+            </div>
+          </div>
+
+          <div class="dropdown-panel" id="itemDropdownPanel"></div>
+
+          <div class="inline-save-bar" id="inlineSaveBar">
+            <span>नया आइटम: <strong id="newItemPreview"></strong></span>
+            <button type="button" class="btn-mini-save" onclick="addTypedToMasterList()">➕ लिस्ट में सेव करें</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>मात्रा (Quantity) *</label>
+          <div class="grid-qty">
+            <input type="number" step="any" min="0.01" id="itemQty" placeholder="1" required>
+            <select id="itemUnit">
+              <option value="kg">kg (किलो)</option>
+              <option value="g">g (ग्राम)</option>
+              <option value="L">L (लीटर)</option>
+              <option value="ml">ml</option>
+              <option value="pkt">पैकेट</option>
+              <option value="pcs">पीस / नग</option>
+              <option value="bunch">गड्डी / गुच्छा</option>
+              <option value="dozen">दर्जन</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" id="brandFieldGroup">
+          <label for="itemBrand" id="brandLabel">ब्रांड (Brand)</label>
+          <input type="text" id="itemBrand" list="commonBrands" placeholder="जैसे: आशीर्वाद, टाटा...">
+          <datalist id="commonBrands">
+            <option value="आशीर्वाद">
+            <option value="टाटा">
+            <option value="फॉर्च्यून">
+            <option value="पतंजलि">
+            <option value="अमूल">
+            <option value="एवरेस्ट">
+            <option value="MDH">
+            <option value="सफोला">
+            <option value="इंडिया गेट">
+            <option value="सर्फ एक्सेल">
+            <option value="विम">
+            <option value="डव">
+            <option value="कोलगेट">
+            <option value="देसी / ताज़ा">
+            <option value="ऑर्गेनिक">
+          </datalist>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="itemCost">अनुमानित मूल्य ₹ (वैकल्पिक)</label>
+          <input type="number" step="any" min="0" id="itemCost" placeholder="जैसे: 80">
+        </div>
+
+        <div class="form-group">
+          <label for="itemRemark">रिमार्क (Remark)</label>
+          <input type="text" id="itemRemark" placeholder="जैसे: ताज़ा, बारीक कटी, देसी...">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn">➕ लिस्ट में जोड़ें</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="print-header">
+      <div>
+        <h2 id="printMainHeading">घर की ग्रॉसरी व सब्ज़ी लिस्ट</h2>
+        <p id="printSubHeading">राशन एवं ताज़ा सब्ज़ी सामग्री</p>
+      </div>
+      <div style="text-align:right;">
+        <p id="printDate"></p>
+        <p id="printCount"></p>
+      </div>
+    </div>
+
+    <div class="summary-bar no-print">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-weight:700; font-size:0.9rem;">📋 दिखाए गए आइटम:</span>
+        <span class="badge" id="totalCount">0 आइटम</span>
+      </div>
+      <div class="total-amount" id="totalCostDisplay">अनुमानित कुल: ₹0</div>
+    </div>
+
+    <div class="toolbar no-print">
+      <span style="font-size:0.78rem; color:var(--muted);">✔️ बॉक्स पर टिक करके खरीदा हुआ मार्क करें</span>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-outline" onclick="clearChecked()">✔️ खरीदे गए हटाएं</button>
+        <button type="button" class="btn btn-danger-outline" onclick="clearCurrentView()">🗑️ साफ़ करें</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" id="listContainer"></div>
+
+    <div class="print-footer">
+      <span id="printFooterItems"></span>
+      <span id="printFooterTotal"></span>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom-bar no-print">
+  <button type="button" class="btn btn-whatsapp" onclick="shareWhatsApp()">💬 WhatsApp शेयर</button>
+  <button type="button" class="btn btn-pdf" onclick="exportPDF()">📄 PDF / प्रिंट</button>
+  <button type="button" class="btn btn-copy" onclick="copyListText()">📋 कॉपी</button>
+</div>
+
+<script>
+  if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  function safeParse(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  const THEME_KEY = 'home_grocery_theme_v1';
+  function applyTheme(theme) {
+    const btn = document.getElementById('themeToggle');
+    if (theme === 'dark') {
+      document.body.classList.add('dark-theme');
+      btn.textContent = '☀️ लाइट';
+    } else {
+      document.body.classList.remove('dark-theme');
+      btn.textContent = '🌙 डार्क';
+    }
+  }
+
+  function toggleTheme() {
+    const isDark = document.body.classList.contains('dark-theme');
+    const next = isDark ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+    applyTheme(next);
+  }
+
+  let savedTheme = 'light';
+  try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (_) {}
+  applyTheme(savedTheme);
+
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById('toastMsg');
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.style.display = 'none';
+    }, 2800);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  let activeView = 'all';
+
+  function switchSection(view) {
+    activeView = view;
+    document.getElementById('tab-all').className = 'tab-btn' + (view === 'all' ? ' active-all' : '');
+    document.getElementById('tab-grocery').className = 'tab-btn' + (view === 'grocery' ? ' active-grocery' : '');
+    document.getElementById('tab-veg').className = 'tab-btn' + (view === 'veg' ? ' active-veg' : '');
+
+    if (view === 'veg' || view === 'grocery') {
+      document.getElementById('itemCategory').value = view;
+    }
+    onCategoryChange();
+    renderList();
+  }
+
+  function onCategoryChange() {
+    const cat = document.getElementById('itemCategory').value;
+    const brandLabel = document.getElementById('brandLabel');
+    const brandInput = document.getElementById('itemBrand');
+    if (cat === 'veg') {
+      brandLabel.textContent = 'किस्म / प्रकार (वैकल्पिक)';
+      brandInput.placeholder = 'जैसे: देसी, हाइब्रिड, ताज़ा...';
+    } else {
+      brandLabel.textContent = 'ब्रांड (Brand)';
+      brandInput.placeholder = 'जैसे: आशीर्वाद, टाटा...';
+    }
+    renderQuickChips();
+    updateInlineSaveBar();
+    if (document.getElementById('itemDropdownPanel').classList.contains('open')) {
+      renderDropdownOptions();
+    }
+  }
+
+  function renderQuickChips() {
+    const cat = document.getElementById('itemCategory').value;
+    const container = document.getElementById('quickChipsContainer');
+    if (cat === 'veg') {
+      container.innerHTML = `
+        <span class="chip" onclick="quickFill('veg', 'आलू', '2', 'kg', 'देसी', 60)">+ आलू</span>
+        <span class="chip" onclick="quickFill('veg', 'प्याज़', '2', 'kg', '', 70)">+ प्याज़</span>
+        <span class="chip" onclick="quickFill('veg', 'टमाटर', '1', 'kg', 'देसी', 40)">+ टमाटर</span>
+        <span class="chip" onclick="quickFill('veg', 'हरी मिर्च', '100', 'g', '', 15)">+ हरी मिर्च</span>
+        <span class="chip" onclick="quickFill('veg', 'धनिया पत्ती', '1', 'bunch', 'ताज़ा', 15)">+ धनिया</span>
+        <span class="chip" onclick="quickFill('veg', 'गोभी', '1', 'pcs', '', 35)">+ गोभी</span>
+        <span class="chip" onclick="quickFill('veg', 'भिंडी', '500', 'g', '', 30)">+ भिंडी</span>
+        <span class="chip" onclick="quickFill('veg', 'लौकी', '1', 'pcs', '', 30)">+ लौकी</span>
+      `;
+    } else {
+      container.innerHTML = `
+        <span class="chip" onclick="quickFill('grocery', 'आटा', '10', 'kg', 'आशीर्वाद', 420)">+ आटा</span>
+        <span class="chip" onclick="quickFill('grocery', 'चावल (बासमती)', '5', 'kg', 'इंडिया गेट', 550)">+ चावल</span>
+        <span class="chip" onclick="quickFill('grocery', 'अरहर दाल', '2', 'kg', '', 320)">+ अरहर दाल</span>
+        <span class="chip" onclick="quickFill('grocery', 'सरसों का तेल', '2', 'L', 'फॉर्च्यून', 310)">+ सरसों तेल</span>
+        <span class="chip" onclick="quickFill('grocery', 'चीनी', '2', 'kg', '', 90)">+ चीनी</span>
+        <span class="chip" onclick="quickFill('grocery', 'चाय पत्ती', '500', 'g', 'टाटा टी', 240)">+ चाय पत्ती</span>
+        <span class="chip" onclick="quickFill('grocery', 'नमक', '1', 'pkt', 'टाटा', 28)">+ नमक</span>
+        <span class="chip" onclick="quickFill('grocery', 'हल्दी पाउडर', '200', 'g', 'एवरेस्ट', 65)">+ हल्दी</span>
+      `;
+    }
+  }
+
+  const MASTER_ITEMS_KEY = 'home_grocery_veg_master_v1';
+  const defaultMasterItems = [
+    { category: 'grocery', name: 'आटा', unit: 'kg', brand: 'आशीर्वाद', custom: false },
+    { category: 'grocery', name: 'चावल (बासमती)', unit: 'kg', brand: 'इंडिया गेट', custom: false },
+    { category: 'grocery', name: 'चावल (रोज़ाना)', unit: 'kg', brand: '', custom: false },
+    { category: 'grocery', name: 'अरहर दाल', unit: 'kg', brand: 'टाटा संपन्न', custom: false },
+    { category: 'grocery', name: 'मूंग दाल', unit: 'kg', brand: '', custom: false },
+    { category: 'grocery', name: 'चना दाल', unit: 'kg', brand: '', custom: false },
+    { category: 'grocery', name: 'उड़द दाल', unit: 'kg', brand: '', custom: false },
+    { category: 'grocery', name: 'मसूर दाल', unit: 'kg', brand: '', custom: false },
+    { category: 'grocery', name: 'राजमा', unit: 'kg', brand: '', custom: false },
+    { category: 'grocery', name: 'सरसों का तेल', unit: 'L', brand: 'फॉर्च्यून', custom: false },
+    { category: 'grocery', name: 'रिफाइंड तेल', unit: 'L', brand: 'सफोला', custom: false },
+    { category: 'grocery', name: 'देसी घी', unit: 'L', brand: 'अमूल', custom: false },
+    { category: 'grocery', name: 'चीनी', unit: 'kg', brand: '', custom: false },
+    { category: 'grocery', name: 'गुड़', unit: 'kg', brand: '', custom: false },
+    { category: 'grocery', name: 'चाय पत्ती', unit: 'g', brand: 'टाटा टी', custom: false },
+    { category: 'grocery', name: 'नमक', unit: 'pkt', brand: 'टाटा', custom: false },
+    { category: 'grocery', name: 'हल्दी पाउडर', unit: 'g', brand: 'एवरेस्ट', custom: false },
+    { category: 'grocery', name: 'धनिया पाउडर', unit: 'g', brand: 'एवरेस्ट', custom: false },
+    { category: 'grocery', name: 'लाल मिर्च पाउडर', unit: 'g', brand: 'एवरेस्ट', custom: false },
+    { category: 'grocery', name: 'गरम मसाला', unit: 'g', brand: 'MDH', custom: false },
+    { category: 'grocery', name: 'जीरा', unit: 'g', brand: '', custom: false },
+    { category: 'grocery', name: 'बेसन', unit: 'kg', brand: 'फॉर्च्यून', custom: false },
+    { category: 'grocery', name: 'सूजी', unit: 'kg', brand: '', custom: false },
+    { category: 'grocery', name: 'पोहा', unit: 'kg', brand: '', custom: false },
+    { category: 'grocery', name: 'नहाने का साबुन', unit: 'pcs', brand: 'डव', custom: false },
+    { category: 'grocery', name: 'कपड़े धोने का डिटर्जेंट', unit: 'kg', brand: 'सर्फ एक्सेल', custom: false },
+    { category: 'grocery', name: 'बर्तन धोने का लिक्विड', unit: 'ml', brand: 'विम', custom: false },
+    { category: 'grocery', name: 'टूथपेस्ट', unit: 'pcs', brand: 'कोलगेट', custom: false },
+    { category: 'veg', name: 'आलू', unit: 'kg', brand: 'देसी', custom: false },
+    { category: 'veg', name: 'प्याज़', unit: 'kg', brand: '', custom: false },
+    { category: 'veg', name: 'टमाटर', unit: 'kg', brand: 'देसी', custom: false },
+    { category: 'veg', name: 'हरी मिर्च', unit: 'g', brand: '', custom: false },
+    { category: 'veg', name: 'अदरक', unit: 'g', brand: '', custom: false },
+    { category: 'veg', name: 'लहसुन', unit: 'g', brand: '', custom: false },
+    { category: 'veg', name: 'धनिया पत्ती', unit: 'bunch', brand: 'ताज़ा', custom: false },
+    { category: 'veg', name: 'पालक', unit: 'bunch', brand: 'ताज़ा', custom: false },
+    { category: 'veg', name: 'मेथी', unit: 'bunch', brand: '', custom: false },
+    { category: 'veg', name: 'फूलगोभी', unit: 'pcs', brand: '', custom: false },
+    { category: 'veg', name: 'पत्तागोभी', unit: 'pcs', brand: '', custom: false },
+    { category: 'veg', name: 'मटर', unit: 'kg', brand: '', custom: false },
+    { category: 'veg', name: 'भिंडी', unit: 'g', brand: '', custom: false },
+    { category: 'veg', name: 'बैंगन', unit: 'g', brand: '', custom: false },
+    { category: 'veg', name: 'लौकी', unit: 'pcs', brand: '', custom: false },
+    { category: 'veg', name: 'तुरई / नेनुआ', unit: 'g', brand: '', custom: false },
+    { category: 'veg', name: 'करेला', unit: 'g', brand: '', custom: false },
+    { category: 'veg', name: 'गाजर', unit: 'kg', brand: '', custom: false },
+    { category: 'veg', name: 'मूली', unit: 'kg', brand: '', custom: false },
+    { category: 'veg', name: 'शिमला मिर्च', unit: 'g', brand: '', custom: false },
+    { category: 'veg', name: 'कद्दू / कोहड़ा', unit: 'kg', brand: '', custom: false },
+    { category: 'veg', name: 'नींबू', unit: 'pcs', brand: '', custom: false }
+  ];
+
+  let masterItems = safeParse(MASTER_ITEMS_KEY, null);
+  if (!masterItems || !Array.isArray(masterItems) || masterItems.length === 0) {
+    masterItems = defaultMasterItems;
+    try { localStorage.setItem(MASTER_ITEMS_KEY, JSON.stringify(masterItems)); } catch (_) {}
+  }
+
+  function saveMasterItems() {
+    try { localStorage.setItem(MASTER_ITEMS_KEY, JSON.stringify(masterItems)); } catch (_) {}
+  }
+
+  function existsInMaster(name, category) {
+    const clean = name.trim().toLowerCase();
+    return masterItems.some(item => item.name.trim().toLowerCase() === clean && item.category === category);
+  }
+
+  function addToMasterInternal(name, category, unit, brand) {
+    const cleanName = name.trim();
+    if (!cleanName || existsInMaster(cleanName, category)) return false;
+    masterItems.unshift({
+      category: category || 'grocery',
+      name: cleanName,
+      unit: unit || 'kg',
+      brand: brand || '',
+      custom: true
+    });
+    saveMasterItems();
+    return true;
+  }
+
+  function addTypedToMasterList() {
+    const name = document.getElementById('itemName').value.trim();
+    const cat = document.getElementById('itemCategory').value;
+    const unit = document.getElementById('itemUnit').value;
+    const brand = document.getElementById('itemBrand').value.trim();
+    if (!name) return;
+
+    const labelText = cat === 'veg' ? 'सब्ज़ी लिस्ट' : 'ग्रॉसरी लिस्ट';
+    if (addToMasterInternal(name, cat, unit, brand)) {
+      showToast(`✅ "${name}" ${labelText} में सेव हो गया!`);
+    }
+    updateInlineSaveBar();
+    renderDropdownOptions();
+    document.getElementById('itemQty').focus();
+  }
+
+  function deleteMasterItem(e, idx) {
+    e.stopPropagation();
+    const removed = masterItems[idx];
+    masterItems.splice(idx, 1);
+    saveMasterItems();
+    renderDropdownOptions();
+    updateInlineSaveBar();
+    showToast(`🗑️ "${removed.name}" ड्रॉपडाउन लिस्ट से हटाया गया`);
+  }
+
+  function selectMasterItem(idx) {
+    const item = masterItems[idx];
+    document.getElementById('itemName').value = item.name;
+    if (item.category) {
+      document.getElementById('itemCategory').value = item.category;
+      onCategoryChange();
+    }
+    if (item.unit) document.getElementById('itemUnit').value = item.unit;
+    if (item.brand) document.getElementById('itemBrand').value = item.brand;
+    closeItemDropdown();
+    updateInlineSaveBar();
+    toggleClearBtn();
+    document.getElementById('itemQty').focus();
+  }
+
+  function openItemDropdown() {
+    renderDropdownOptions();
+    document.getElementById('itemDropdownPanel').classList.add('open');
+  }
+
+  function closeItemDropdown() {
+    document.getElementById('itemDropdownPanel').classList.remove('open');
+  }
+
+  function toggleItemDropdown() {
+    const panel = document.getElementById('itemDropdownPanel');
+    if (panel.classList.contains('open')) {
+      closeItemDropdown();
+    } else {
+      openItemDropdown();
+      document.getElementById('itemName').focus();
+    }
+  }
+
+  function clearItemInput() {
+    document.getElementById('itemName').value = '';
+    toggleClearBtn();
+    updateInlineSaveBar();
+    openItemDropdown();
+    document.getElementById('itemName').focus();
+  }
+
+  function toggleClearBtn() {
+    const val = document.getElementById('itemName').value;
+    document.getElementById('clearInputBtn').style.display = val.length > 0 ? 'inline-block' : 'none';
+  }
+
+  function updateInlineSaveBar() {
+    const val = document.getElementById('itemName').value.trim();
+    const cat = document.getElementById('itemCategory').value;
+    const bar = document.getElementById('inlineSaveBar');
+    if (val.length > 0 && !existsInMaster(val, cat)) {
+      const catLabel = cat === 'veg' ? 'सब्ज़ी' : 'ग्रॉसरी';
+      document.getElementById('newItemPreview').textContent = `"${val}" (${catLabel})`;
+      bar.classList.add('visible');
+    } else {
+      bar.classList.remove('visible');
+    }
+  }
+
+  function handleItemInput() {
+    toggleClearBtn();
+    updateInlineSaveBar();
+    openItemDropdown();
+  }
+
+  function renderDropdownOptions() {
+    const panel = document.getElementById('itemDropdownPanel');
+    const query = document.getElementById('itemName').value.trim();
+    const qLower = query.toLowerCase();
+    const cat = document.getElementById('itemCategory').value;
+
+    let html = '';
+
+    if (query.length > 0 && !existsInMaster(query, cat)) {
+      const catLabel = cat === 'veg' ? 'सब्ज़ी' : 'ग्रॉसरी';
+      html += `
+        <div class="dropdown-add-option" onclick="addTypedToMasterList()">
+          <span>➕ "${escapeHtml(query)}" को ${catLabel} लिस्ट में जोड़ें</span>
+          <span style="font-size:0.74rem; opacity:0.85;">सेव करें</span>
+        </div>
+      `;
+    }
+
+    const sortedWithIdx = masterItems
+      .map((item, originalIdx) => ({ ...item, originalIdx }))
+      .filter(item => !qLower || item.name.toLowerCase().includes(qLower))
+      .sort((a, b) => {
+        if (a.category === cat && b.category !== cat) return -1;
+        if (a.category !== cat && b.category === cat) return 1;
+        return 0;
+      });
+
+    if (sortedWithIdx.length === 0 && !query) {
+      html += `<div style="padding:10px 12px; color:var(--muted); font-size:0.85rem;">कोई आइटम नहीं मिला। नया नाम लिखकर जोड़ें।</div>`;
+    } else {
+      sortedWithIdx.forEach(item => {
+        const catBadge = item.category === 'veg' ? '🥦 सब्ज़ी' : '🛍️ ग्रॉसरी';
+        const metaParts = [catBadge];
+        if (item.unit) metaParts.push(item.unit);
+        if (item.brand) metaParts.push(item.brand);
+        if (item.custom) metaParts.push('कस्टम');
+
+        html += `
+          <div class="dropdown-item" onclick="selectMasterItem(${item.originalIdx})">
+            <div>
+              <strong>${escapeHtml(item.name)}</strong>
+              <span class="dropdown-item-meta"> (${metaParts.join(' • ')})</span>
+            </div>
+            ${item.custom ? `<button type="button" class="dropdown-del-btn" title="ड्रॉपडाउन से हटाएं" onclick="deleteMasterItem(event, ${item.originalIdx})">✕</button>` : ''}
+          </div>
+        `;
+      });
+    }
+
+    panel.innerHTML = html;
+  }
+
+  document.addEventListener('click', (e) => {
+    const container = document.getElementById('itemComboContainer');
+    if (container && !container.contains(e.target)) {
+      closeItemDropdown();
+    }
+  });
+
+  const STORAGE_KEY = 'home_grocery_veg_items_v1';
+  let items = safeParse(STORAGE_KEY, []);
+
+  function formatDate() {
+    const now = new Date();
+    return now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  document.getElementById('headerDate').textContent = 'तारीख: ' + formatDate();
+
+  function saveToStorage() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
+    renderList();
+  }
+
+  function quickFill(cat, name, qty, unit, brand, cost) {
+    document.getElementById('itemCategory').value = cat;
+    onCategoryChange();
+    document.getElementById('itemName').value = name;
+    document.getElementById('itemQty').value = qty;
+    document.getElementById('itemUnit').value = unit;
+    document.getElementById('itemBrand').value = brand;
+    document.getElementById('itemCost').value = cost || '';
+    toggleClearBtn();
+    updateInlineSaveBar();
+    closeItemDropdown();
+    document.getElementById('itemRemark').focus();
+  }
+
+  function loadGroceryTemplate() {
+    const groceryList = [
+      { category: 'grocery', name: 'आटा', qty: '10', unit: 'kg', brand: 'आशीर्वाद', cost: 420, remark: 'चक्की फ्रेश', checked: false },
+      { category: 'grocery', name: 'चावल (बासमती)', qty: '5', unit: 'kg', brand: 'इंडिया गेट', cost: 550, remark: '-', checked: false },
+      { category: 'grocery', name: 'अरहर दाल', qty: '2', unit: 'kg', brand: 'टाटा संपन्न', cost: 340, remark: 'बिना पॉलिश', checked: false },
+      { category: 'grocery', name: 'मूंग दाल', qty: '1', unit: 'kg', brand: '-', cost: 130, remark: 'धुली हुई', checked: false },
+      { category: 'grocery', name: 'सरसों का तेल', qty: '2', unit: 'L', brand: 'फॉर्च्यून', cost: 310, remark: 'कच्ची घानी', checked: false },
+      { category: 'grocery', name: 'चीनी', qty: '3', unit: 'kg', brand: '-', cost: 135, remark: '-', checked: false },
+      { category: 'grocery', name: 'चाय पत्ती', qty: '500', unit: 'g', brand: 'टाटा टी', cost: 240, remark: '-', checked: false },
+      { category: 'grocery', name: 'नमक', qty: '1', unit: 'pkt', brand: 'टाटा', cost: 28, remark: '-', checked: false },
+      { category: 'grocery', name: 'मसाले (हल्दी/धनिया/मिर्च)', qty: '600', unit: 'g', brand: 'एवरेस्ट', cost: 210, remark: '200g प्रत्येक', checked: false },
+      { category: 'grocery', name: 'डिटर्जेंट व साबुन', qty: '1', unit: 'pkt', brand: 'सर्फ एक्सेल / डव', cost: 450, remark: '-', checked: false }
+    ];
+
+    if (items.length > 0 && !confirm('क्या आप वर्तमान लिस्ट में ग्रॉसरी टेम्पलेट के 10 सामान जोड़ना चाहते हैं?')) return;
+    items = items.concat(groceryList);
+    saveToStorage();
+    showToast('🛍️ ग्रॉसरी राशन टेम्पलेट जुड़ गया!');
+  }
+
+  function loadVegTemplate() {
+    const vegList = [
+      { category: 'veg', name: 'आलू', qty: '2', unit: 'kg', brand: 'देसी', cost: 60, remark: 'मध्यम आकार', checked: false },
+      { category: 'veg', name: 'प्याज़', qty: '2', unit: 'kg', brand: '-', cost: 70, remark: 'सूखा', checked: false },
+      { category: 'veg', name: 'टमाटर', qty: '1', unit: 'kg', brand: 'देसी', cost: 40, remark: 'लाल व पका', checked: false },
+      { category: 'veg', name: 'फूलगोभी', qty: '1', unit: 'pcs', brand: '-', cost: 35, remark: 'ताज़ा', checked: false },
+      { category: 'veg', name: 'मटर', qty: '500', unit: 'g', brand: '-', cost: 45, remark: 'हरी भरी', checked: false },
+      { category: 'veg', name: 'धनिया पत्ती', qty: '1', unit: 'bunch', brand: 'ताज़ा', cost: 15, remark: '-', checked: false },
+      { category: 'veg', name: 'हरी मिर्च व अदरक', qty: '200', unit: 'g', brand: '-', cost: 25, remark: '100g मिर्च + 100g अदरक', checked: false }
+    ];
+
+    if (items.length > 0 && !confirm('क्या आप वर्तमान लिस्ट में सब्ज़ी टेम्पलेट के 7 आइटम जोड़ना चाहते हैं?')) return;
+    items = items.concat(vegList);
+    saveToStorage();
+    showToast('🥦 सब्ज़ी टेम्पलेट जुड़ गया!');
+  }
+
+  function saveItem(e) {
+    e.preventDefault();
+    const cat = document.getElementById('itemCategory').value;
+    const name = document.getElementById('itemName').value.trim();
+    const qty = document.getElementById('itemQty').value.trim();
+    const unit = document.getElementById('itemUnit').value;
+    const brand = document.getElementById('itemBrand').value.trim();
+    const costRaw = document.getElementById('itemCost').value.trim();
+    const remark = document.getElementById('itemRemark').value.trim();
+    const editIndex = parseInt(document.getElementById('editIndex').value, 10);
+
+    if (!name || !qty) return;
+
+    if (!existsInMaster(name, cat)) {
+      addToMasterInternal(name, cat, unit, brand);
+    }
+
+    const cost = costRaw !== '' && !isNaN(parseFloat(costRaw)) ? parseFloat(costRaw) : 0;
+
+    const entry = {
+      category: cat,
+      name,
+      qty,
+      unit,
+      brand: brand || '-',
+      cost,
+      remark: remark || '-',
+      checked: editIndex >= 0 ? items[editIndex].checked : false
+    };
+
+    if (editIndex >= 0) {
+      items[editIndex] = entry;
+      cancelEdit();
+    } else {
+      items.push(entry);
+    }
+
+    document.getElementById('itemForm').reset();
+    document.getElementById('itemCategory').value = activeView === 'veg' ? 'veg' : 'grocery';
+    document.getElementById('itemUnit').value = 'kg';
+    onCategoryChange();
+    toggleClearBtn();
+    updateInlineSaveBar();
+    closeItemDropdown();
+    saveToStorage();
+  }
+
+  function editItem(index) {
+    const item = items[index];
+    document.getElementById('itemCategory').value = item.category || 'grocery';
+    onCategoryChange();
+    document.getElementById('itemName').value = item.name;
+    document.getElementById('itemQty').value = item.qty;
+    document.getElementById('itemUnit').value = item.unit;
+    document.getElementById('itemBrand').value = item.brand === '-' ? '' : item.brand;
+    document.getElementById('itemCost').value = item.cost > 0 ? item.cost : '';
+    document.getElementById('itemRemark').value = item.remark === '-' ? '' : item.remark;
+    document.getElementById('editIndex').value = index;
+
+    toggleClearBtn();
+    updateInlineSaveBar();
+    closeItemDropdown();
+
+    document.getElementById('formTitle').textContent = '✏️ सामान एडिट करें';
+    document.getElementById('submitBtn').textContent = '💾 बदलाव सेव करें';
+    document.getElementById('cancelEditBtn').style.display = 'inline-block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function cancelEdit() {
+    document.getElementById('editIndex').value = '-1';
+    document.getElementById('itemForm').reset();
+    document.getElementById('itemCategory').value = activeView === 'veg' ? 'veg' : 'grocery';
+    onCategoryChange();
+    toggleClearBtn();
+    updateInlineSaveBar();
+    document.getElementById('formTitle').textContent = '➕ नया सामान जोड़ें';
+    document.getElementById('submitBtn').textContent = '➕ लिस्ट में जोड़ें';
+    document.getElementById('cancelEditBtn').style.display = 'none';
+  }
+
+  function toggleCheck(index) {
+    items[index].checked = !items[index].checked;
+    saveToStorage();
+  }
+
+  function deleteItem(index) {
+    items.splice(index, 1);
+    saveToStorage();
+  }
+
+  function clearChecked() {
+    const beforeLen = items.length;
+    items = items.filter((item) => {
+      if (activeView === 'all') return !item.checked;
+      return !(item.category === activeView && item.checked);
+    });
+    if (items.length !== beforeLen) saveToStorage();
+  }
+
+  function clearCurrentView() {
+    const label = activeView === 'veg' ? 'सब्ज़ी सेक्शन' : (activeView === 'grocery' ? 'ग्रॉसरी सेक्शन' : 'पूरी लिस्ट');
+    const targetList = activeView === 'all' ? items : items.filter(i => i.category === activeView);
+    if (targetList.length === 0) return;
+    if (!confirm(`क्या आप ${label} के सभी आइटम साफ़ करना चाहते हैं?`)) return;
+
+    if (activeView === 'all') {
+      items = [];
+    } else {
+      items = items.filter(i => i.category !== activeView);
+    }
+    saveToStorage();
+  }
+
+  function formatRupees(val) {
+    if (!val || val <= 0) return '-';
+    return '₹' + Number(val).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  }
+
+  function getFilteredEntries() {
+    return items
+      .map((item, originalIdx) => ({ ...item, originalIdx }))
+      .filter(item => activeView === 'all' || item.category === activeView);
+  }
+
+  function renderList() {
+    const container = document.getElementById('listContainer');
+    const allCount = items.length;
+    const groceryCount = items.filter(i => (i.category || 'grocery') === 'grocery').length;
+    const vegCount = items.filter(i => i.category === 'veg').length;
+
+    document.getElementById('count-all').textContent = `${allCount} आइटम`;
+    document.getElementById('count-grocery').textContent = `${groceryCount} आइटम`;
+    document.getElementById('count-veg').textContent = `${vegCount} आइटम`;
+
+    const visibleEntries = getFilteredEntries();
+    const totalCost = visibleEntries.reduce((sum, item) => sum + (Number(item.cost) || 0), 0);
+    const formattedTotal = '₹' + totalCost.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+
+    const sectionTitle = activeView === 'veg'
+      ? 'घर की सब्ज़ी लिस्ट'
+      : (activeView === 'grocery' ? 'घर की ग्रॉसरी / राशन लिस्ट' : 'घर की ग्रॉसरी व सब्ज़ी लिस्ट');
+
+    document.getElementById('printMainHeading').textContent = sectionTitle;
+    document.getElementById('totalCount').textContent = `${visibleEntries.length} आइटम`;
+    document.getElementById('totalCostDisplay').textContent = `अनुमानित कुल: ${formattedTotal}`;
+    document.getElementById('printDate').textContent = `दिनांक: ${formatDate()}`;
+    document.getElementById('printCount').textContent = `कुल सामान: ${visibleEntries.length}`;
+    document.getElementById('printFooterItems').textContent = `कुल आइटम: ${visibleEntries.length}`;
+    document.getElementById('printFooterTotal').textContent = totalCost > 0 ? `अनुमानित कुल योग: ${formattedTotal}` : '';
+
+    if (visibleEntries.length === 0) {
+      const emptyMsg = activeView === 'veg'
+        ? 'सब्ज़ी सेक्शन अभी खाली है। ऊपर से सब्ज़ी जोड़ें या <strong>"🥦 सब्ज़ी टेम्पलेट"</strong> बटन दबाएं।'
+        : 'अभी लिस्ट खाली है। ऊपर बॉक्स से सामान चुनें, नया जोड़ें या टेम्पलेट लोड करें।';
+      container.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
+      return;
+    }
+
+    let html = `
+      <table>
+        <thead>
+          <tr>
+            <th class="chk-col" style="width:26px;"></th>
+            <th style="width:32px;">क्र.</th>
+            ${activeView === 'all' ? '<th>सेक्शन</th>' : ''}
+            <th>सामान (Item)</th>
+            <th>मात्रा</th>
+            <th>${activeView === 'veg' ? 'प्रकार' : 'ब्रांड'}</th>
+            <th class="num-col">मूल्य (₹)</th>
+            <th>रिमार्क</th>
+            <th class="no-print" style="text-align:right;">क्रिया</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+    visibleEntries.forEach((item, idx) => {
+      const isVeg = item.category === 'veg';
+      const pillHtml = isVeg
+        ? `<span class="cat-pill veg">🥦 सब्ज़ी</span>`
+        : `<span class="cat-pill grocery">🛍️ ग्रॉसरी</span>`;
+
+      html += `
+        <tr class="${item.checked ? 'checked-row' : ''}">
+          <td class="chk-col">
+            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleCheck(${item.originalIdx})">
+          </td>
+          <td>${idx + 1}</td>
+          ${activeView === 'all' ? `<td>${pillHtml}</td>` : ''}
+          <td class="item-name">${escapeHtml(item.name)}</td>
+          <td style="white-space:nowrap;"><strong>${escapeHtml(item.qty)} ${escapeHtml(item.unit)}</strong></td>
+          <td>${escapeHtml(item.brand)}</td>
+          <td class="num-col">${formatRupees(item.cost)}</td>
+          <td>${escapeHtml(item.remark)}</td>
+          <td class="no-print">
+            <div class="action-btns">
+              <button type="button" class="icon-btn" title="एडिट करें" onclick="editItem(${item.originalIdx})">✏️</button>
+              <button type="button" class="icon-btn del" title="हटाएं" onclick="deleteItem(${item.originalIdx})">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+
+    html += `</tbody></table>`;
+    container.innerHTML = html;
+  }
+
+  const REMINDER_KEY = 'home_grocery_reminder_v1';
+  let reminderData = safeParse(REMINDER_KEY, null);
+
+  function formatReminderTime(isoStr) {
+    const d = new Date(isoStr);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleString('hi-IN', {
+      day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+    });
+  }
+
+  function playReminderBeep() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    } catch (_) {}
+  }
+
+  function setReminder() {
+    const timeVal = document.getElementById('reminderTime').value;
+    const target = document.getElementById('reminderSectionTarget').value;
+    const note = document.getElementById('reminderNote').value.trim();
+
+    if (!timeVal) {
+      showToast('⚠️ कृपया रिमाइंडर की तारीख और समय चुनें');
+      return;
+    }
+
+    const targetTime = new Date(timeVal).getTime();
+    if (isNaN(targetTime)) {
+      showToast('⚠️ सही समय चुनें');
+      return;
+    }
+
+    try {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+      }
+    } catch (_) {}
+
+    reminderData = {
+      time: timeVal,
+      timestamp: targetTime,
+      target,
+      note: note || 'ग्रॉसरी / सब्ज़ी की ख़रीदारी का समय',
+      triggered: false
+    };
+    try { localStorage.setItem(REMINDER_KEY, JSON.stringify(reminderData)); } catch (_) {}
+    updateReminderUI();
+    showToast(`🔔 रिमाइंडर सेट हो गया: ${formatReminderTime(timeVal)}`);
+  }
+
+  function clearReminder() {
+    reminderData = null;
+    try { localStorage.removeItem(REMINDER_KEY); } catch (_) {}
+    document.getElementById('reminderTime').value = '';
+    document.getElementById('reminderNote').value = '';
+    document.getElementById('reminderAlertBanner').classList.remove('due');
+    updateReminderUI();
+    showToast('🔕 रिमाइंडर हटा दिया गया');
+  }
+
+  function dismissReminderAlert() {
+    document.getElementById('reminderAlertBanner').classList.remove('due');
+    if (reminderData) {
+      reminderData.triggered = true;
+      try { localStorage.setItem(REMINDER_KEY, JSON.stringify(reminderData)); } catch (_) {}
+      updateReminderUI();
+    }
+  }
+
+  function updateReminderUI() {
+    const badge = document.getElementById('reminderStatus');
+    if (!reminderData) {
+      badge.textContent = 'कोई रिमाइंडर सेट नहीं';
+      return;
+    }
+    const labelMap = {
+      all: 'सभी सामान',
+      grocery: 'ग्रॉसरी',
+      veg: 'सब्ज़ी'
+    };
+    badge.textContent = `⏰ ${formatReminderTime(reminderData.time)} • ${labelMap[reminderData.target] || 'सभी'}`;
+  }
+
+  function checkDueReminder() {
+    if (!reminderData || reminderData.triggered) return;
+    const now = Date.now();
+    if (now >= reminderData.timestamp) {
+      reminderData.triggered = true;
+      try { localStorage.setItem(REMINDER_KEY, JSON.stringify(reminderData)); } catch (_) {}
+      updateReminderUI();
+
+      const banner = document.getElementById('reminderAlertBanner');
+      document.getElementById('reminderAlertText').textContent = `⏰ रिमाइंडर: ${reminderData.note}`;
+      banner.classList.add('due');
+      playReminderBeep();
+      showToast(`🔔 रिमाइंडर: ${reminderData.note}`);
+
+      if (reminderData.target === 'veg' || reminderData.target === 'grocery' || reminderData.target === 'all') {
+        switchSection(reminderData.target);
+      }
+
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('🛒 ग्रॉसरी व सब्ज़ी रिमाइंडर', { body: reminderData.note });
+        }
+      } catch (_) {}
+    }
+  }
+
+  if (reminderData) {
+    document.getElementById('reminderTime').value = reminderData.time || '';
+    document.getElementById('reminderSectionTarget').value = reminderData.target || 'all';
+    document.getElementById('reminderNote').value = reminderData.note || '';
+    updateReminderUI();
+    checkDueReminder();
+  }
+
+  setInterval(checkDueReminder, 15000);
+
+  function buildFormattedShareText() {
+    const visibleEntries = getFilteredEntries();
+    if (visibleEntries.length === 0) return '';
+
+    const sectionTitle = activeView === 'veg'
+      ? '🥦 *घर की सब्ज़ी लिस्ट*'
+      : (activeView === 'grocery' ? '🛍️ *घर की ग्रॉसरी / राशन लिस्ट*' : '🛒 *घर की ग्रॉसरी व सब्ज़ी लिस्ट*');
+
+    const lines = [
+      sectionTitle,
+      `📅 दिनांक: ${formatDate()}`,
+      '--------------------------------'
+    ];
+
+    visibleEntries.forEach((item, idx) => {
+      const catTag = activeView === 'all' ? (item.category === 'veg' ? '[सब्ज़ी] ' : '[राशन] ') : '';
+      const brandPart = (item.brand && item.brand !== '-') ? ` (${item.brand})` : '';
+      const costPart = (item.cost && Number(item.cost) > 0) ? ` — ₹${Number(item.cost).toLocaleString('en-IN')}` : '';
+      const remarkPart = (item.remark && item.remark !== '-') ? ` | नोट: ${item.remark}` : '';
+      const statusMark = item.checked ? '✅ ' : '';
+      lines.push(`${idx + 1}. ${statusMark}${catTag}*${item.name}*${brandPart} - ${item.qty} ${item.unit}${costPart}${remarkPart}`);
+    });
+
+    const totalCost = visibleEntries.reduce((sum, item) => sum + (Number(item.cost) || 0), 0);
+    lines.push('--------------------------------');
+    lines.push(`📦 कुल सामान: *${visibleEntries.length} आइटम*`);
+    if (totalCost > 0) {
+      lines.push(`💰 अनुमानित कुल: *₹${totalCost.toLocaleString('en-IN', { maximumFractionDigits: 2 })}*`);
+    }
+    return lines.join('
+');
+  }
+
+  function shareWhatsApp() {
+    const text = buildFormattedShareText();
+    if (!text) {
+      showToast('⚠️ शेयर करने से पहले कृपया कम से कम एक सामान जोड़ें।');
+      return;
+    }
+    const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+    window.open(url, '_blank');
+  }
+
+  function copyListText() {
+    const text = buildFormattedShareText();
+    if (!text) {
+      showToast('⚠️ कॉपी करने से पहले कृपया कम से कम एक सामान जोड़ें।');
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast('📋 पूरी लिस्ट कॉपी हो गई! अब कहीं भी पेस्ट करें।'))
+        .catch(() => fallbackCopyText(text));
+    } else {
+      fallbackCopyText(text);
+    }
+  }
+
+  function fallbackCopyText(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('📋 पूरी लिस्ट कॉपी हो गई!');
+    } catch (_) {
+      showToast('⚠️ कॉपी नहीं हो सका');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function exportPDF() {
+    const visibleEntries = getFilteredEntries();
+    if (visibleEntries.length === 0) {
+      alert('PDF बनाने से पहले कृपया कम से कम एक सामान जोड़ें।');
+      return;
+    }
+    window.print();
+  }
+
+  try {
+    onCategoryChange();
+    renderList();
+  } catch (err) {
+    document.getElementById('listContainer').innerHTML =
+      '<div class="empty-state">पेज लोड करते समय समस्या आई। कृपया फ़ाइल को Chrome में दोबारा खोलें या रीफ़्रेश करें।</div>';
+  }
+</script>
+</body>
+</html>
