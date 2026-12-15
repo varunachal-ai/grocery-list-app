@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grocery-veg-pwa-v1';
+const CACHE_NAME = 'grocery-veg-pwa-v2';
 const ASSETS = [
   './',
   './index.html',

@@ -1810,8 +1810,7 @@
     if (totalCost > 0) {
       lines.push(`💰 अनुमानित कुल: *₹${totalCost.toLocaleString('en-IN', { maximumFractionDigits: 2 })}*`);
     }
-    return lines.join('
-');
+    return lines.join('\n');
   }
 
   function shareWhatsApp() {
